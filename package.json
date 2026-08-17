@@ -1,0 +1,53 @@
+{
+  "name": "afie-intelligence-platform",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AFIE — AI Fundamental Intelligence Engine. Institutional macroeconomic intelligence platform.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/engine/afie-corrective.test.js",
+    "test:b2": "node --test tests/engine/afie-b2008-correction4.test.js",
+    "test:b4": "node --test tests/engine/afie-014-mid-run-pause.test.js",
+    "test:b6": "node --test tests/engine/afie-batch6-auth.test.js",
+    "test:brief": "node --test tests/engine/brief.integration.test.js",
+    "test:schema": "node --test tests/engine/synthesizers.test.js",
+    "test:v2b": "node --test tests/v2b/v2b.test.js",
+    "test:all": "node --test tests/engine/afie-corrective.test.js tests/engine/afie-b2008-correction4.test.js tests/engine/afie-014-mid-run-pause.test.js tests/engine/afie-batch6-auth.test.js tests/engine/brief.integration.test.js tests/engine/synthesizers.test.js tests/v2b/v2b.test.js",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint src --ext js,jsx --report-unused-disable-directives --max-warnings 0",
+    "server": "node server/index.js",
+    "server:api-only": "node server/index.js --api-only",
+    "engine:once": "node server/index.js --once",
+    "engine:dry": "node server/index.js --once --dry",
+    "dev:full": "concurrently --names \"VITE,ENGINE\" --prefix-colors \"cyan,yellow\" \"npm run dev\" \"npm run server\"",
+    "start": "node server/index.js"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "@anthropic-ai/sdk": "^0.27.0",
+    "cookie-parser": "^1.4.6",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "fast-xml-parser": "^4.4.1",
+    "concurrently": "^8.2.2",
+    "rss-parser": "^3.13.0",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.1",
+    "eslint": "^8.57.0",
+    "eslint-plugin-react": "^7.34.3",
+    "eslint-plugin-react-hooks": "^4.6.2",
+    "eslint-plugin-react-refresh": "^0.4.7",
+    "vite": "^5.4.2"
+  },
+  "engines": {
+    "node": "20.x"
+  }
+}

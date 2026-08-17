@@ -1,0 +1,51 @@
+# AFIE Intelligence Platform — Render Deployment Configuration
+services:
+  - type: web
+    name: afie-intelligence-platform
+    runtime: node
+    region: oregon
+
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+
+    healthCheckPath: /api/health
+
+    envVars:
+      # ── Required: Admin authentication ────────────────────────────────────
+      - key: ADMIN_PASSWORD_HASH
+        sync: false   # set in Render dashboard — generate with: node scripts/hash-password.js
+
+      - key: ADMIN_SECRET_KEY
+        sync: false   # generate with: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+
+      # ── Required: Runtime ─────────────────────────────────────────────────
+      - key: NODE_ENV
+        value: production
+
+      - key: AFIE_LOG_LEVEL
+        value: info
+
+      # ── AI Provider API Keys (set at least ONE) ───────────────────────────
+      # The admin secret store takes precedence once configured via the Admin panel.
+      # These env vars are the bootstrap fallback on first deploy.
+      # Default active provider is Gemini (free tier available, no credit card needed).
+      # Get a free Gemini key at: https://aistudio.google.com/apikey
+      #
+      - key: GEMINI_API_KEY         # Google Gemini — free tier, get key at aistudio.google.com/apikey
+        sync: false
+      # - key: LOCAL_API_KEY           # Groq / custom OpenAI-compatible endpoint
+      #   sync: false                  # Use plain model names e.g. llama-3.3-70b-versatile (NOT provider/model format)
+      - key: NEWSAPI_KEY               # NewsAPI.org — optional, free tier 100 req/day
+        sync: false
+      # - key: OPENAI_API_KEY       # OpenAI — paid (gpt-4o-mini is cheapest)
+      #   sync: false
+      # - key: ANTHROPIC_API_KEY    # Anthropic Claude — paid
+      #   sync: false
+
+    # Persistent disk — required to retain admin config, stories, and output
+    # between deploys. Without this, data/ is wiped on every redeploy.
+    # Requires Render paid plan (Starter $7/mo or above).
+    disk:
+      name: afie-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
